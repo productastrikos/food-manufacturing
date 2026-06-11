@@ -1,0 +1,478 @@
+// ==================== FOOD FACTORY BUILDING STYLES ====================
+
+.factory-container {
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  position: relative;
+  overflow: hidden;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+// ==================== HEADER ====================
+.factory-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, rgba(26, 26, 46, 0.95) 0%, rgba(22, 33, 62, 0.85) 100%);
+  padding: 1.5rem 2rem;
+  z-index: 100;
+  border-bottom: 3px solid #00d4ff;
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+.factory-title {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #00d4ff;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.9), 0 0 40px rgba(0, 212, 255, 0.5);
+  animation: factory-glow 2s ease-in-out infinite alternate;
+}
+
+.factory-subtitle {
+  margin: 0.5rem 0 0 0;
+  font-size: 1.1rem;
+  color: #7fb3d5;
+  font-weight: 300;
+  letter-spacing: 1.5px;
+}
+
+@keyframes factory-glow {
+  from {
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.9), 0 0 40px rgba(0, 212, 255, 0.5);
+  }
+  to {
+    text-shadow: 0 0 30px rgba(0, 212, 255, 1), 0 0 60px rgba(0, 212, 255, 0.7);
+  }
+}
+
+// ==================== CONTROL PANEL ====================
+.factory-control-panel {
+  position: absolute;
+  top: 120px;
+  left: 20px;
+  background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(15, 52, 96, 0.9) 100%);
+  border: 2px solid #00d4ff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 280px;
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+  z-index: 50;
+  box-shadow: 0 8px 32px rgba(0, 212, 255, 0.4), inset 0 0 20px rgba(0, 212, 255, 0.1);
+  backdrop-filter: blur(15px);
+  animation: factory-slide-in-left 0.6s ease-out;
+
+  h2 {
+    margin: 0 0 1rem 0;
+    font-size: 1.3rem;
+    color: #00d4ff;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-align: center;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid rgba(0, 212, 255, 0.4);
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+  }
+
+  h3 {
+    margin: 1rem 0 0.6rem 0;
+    font-size: 0.9rem;
+    color: #7fb3d5;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+}
+
+@keyframes factory-slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.factory-control-section {
+  margin-bottom: 1.5rem;
+}
+
+.factory-button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.factory-control-panel button {
+  padding: 0.8rem 1rem;
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.2) 0%, rgba(41, 128, 185, 0.3) 100%);
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.4) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+    border-radius: 50%;
+  }
+
+  &:hover {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.3) 0%, rgba(0, 136, 255, 0.4) 100%);
+    border-color: #00d4ff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.5);
+
+    &::before {
+      width: 300px;
+      height: 300px;
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &.factory-active {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.6) 0%, rgba(0, 136, 255, 0.7) 100%);
+    border-color: #00d4ff;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.8), inset 0 0 10px rgba(0, 212, 255, 0.3);
+    color: #ffffff;
+    font-weight: 700;
+  }
+}
+
+.factory-info-text {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(0, 212, 255, 0.3);
+  font-size: 0.85rem;
+  color: #7fb3d5;
+  line-height: 1.6;
+
+  p {
+    margin: 0.3rem 0;
+  }
+}
+
+// ==================== SCROLLBAR ====================
+.factory-control-panel::-webkit-scrollbar {
+  width: 8px;
+}
+
+.factory-control-panel::-webkit-scrollbar-track {
+  background: rgba(15, 32, 39, 0.5);
+  border-radius: 4px;
+}
+
+.factory-control-panel::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00d4ff 0%, #0088ff 100%);
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.factory-control-panel::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00e5ff 0%, #0099ff 100%);
+}
+
+// ==================== CANVAS ====================
+.factory-canvas-wrapper {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+}
+
+// ==================== LABEL TOOLTIPS ====================
+.factory-label-tooltip {
+  background: linear-gradient(135deg, rgba(26, 26, 46, 0.98) 0%, rgba(15, 52, 96, 0.95) 100%);
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  border: 2px solid #00d4ff;
+  box-shadow: 0 6px 20px rgba(0, 212, 255, 0.5);
+  backdrop-filter: blur(15px);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 350px;
+  animation: factory-tooltip-fade-in 0.3s ease-out;
+}
+
+@keyframes factory-tooltip-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.factory-tooltip-icon {
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+}
+
+.factory-tooltip-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.factory-tooltip-text {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #00d4ff;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.factory-tooltip-description {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #7fb3d5;
+  line-height: 1.4;
+  letter-spacing: 0.3px;
+}
+
+// ==================== INFO PANEL ====================
+.factory-info-panel {
+  background: linear-gradient(135deg, rgba(26, 26, 46, 0.98) 0%, rgba(15, 52, 96, 0.95) 100%);
+  border: 2px solid #00d4ff;
+  border-radius: 15px;
+  padding: 1.5rem;
+  width: 400px;
+  box-shadow: 0 8px 32px rgba(0, 212, 255, 0.5), inset 0 0 20px rgba(0, 212, 255, 0.1);
+  backdrop-filter: blur(15px);
+  animation: factory-float 3s ease-in-out infinite;
+}
+
+@keyframes factory-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.factory-info-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(0, 212, 255, 0.4);
+
+  h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: #00d4ff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+    text-shadow: 0 0 15px rgba(0, 212, 255, 0.8);
+  }
+}
+
+.factory-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.factory-info-item {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(0, 136, 255, 0.15) 100%);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+    border-color: #00d4ff;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2) 0%, rgba(0, 136, 255, 0.25) 100%);
+  }
+}
+
+.factory-info-icon {
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2) 0%, rgba(0, 136, 255, 0.3) 100%);
+  border-radius: 50%;
+  border: 1px solid rgba(0, 212, 255, 0.4);
+}
+
+.factory-info-details {
+  flex: 1;
+}
+
+.factory-info-label {
+  font-size: 0.75rem;
+  color: #7fb3d5;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.factory-info-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+// ==================== RESPONSIVE DESIGN ====================
+@media (max-width: 1024px) {
+  .factory-title {
+    font-size: 1.8rem;
+  }
+
+  .factory-subtitle {
+    font-size: 1rem;
+  }
+
+  .factory-control-panel {
+    width: 240px;
+    padding: 1rem;
+  }
+
+  .factory-info-panel {
+    width: 350px;
+  }
+}
+
+@media (max-width: 768px) {
+  .factory-header {
+    padding: 1rem;
+  }
+
+  .factory-title {
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+  }
+
+  .factory-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .factory-control-panel {
+    top: 10px;
+    left: 10px;
+    width: 200px;
+    padding: 0.8rem;
+  }
+
+  .factory-control-panel button {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .factory-info-panel {
+    width: 300px;
+    padding: 1rem;
+  }
+
+  .factory-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .factory-title {
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+  }
+
+  .factory-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .factory-control-panel {
+    width: 180px;
+  }
+
+  .factory-info-panel {
+    width: 260px;
+  }
+}
+
+// ==================== ANIMATIONS ====================
+@keyframes factory-pulse {
+  0%,
+  100% {
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.6);
+  }
+  50% {
+    box-shadow: 0 4px 25px rgba(0, 212, 255, 0.9);
+  }
+}
+
+@keyframes factory-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ==================== LOADING STATE ====================
+.factory-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 200;
+
+  .factory-loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(0, 212, 255, 0.2);
+    border-top-color: #00d4ff;
+    border-radius: 50%;
+    animation: factory-rotate 1s linear infinite;
+  }
+
+  .factory-loading-text {
+    margin-top: 1rem;
+    font-size: 1rem;
+    color: #00d4ff;
+    text-align: center;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+  }
+}
